@@ -1,0 +1,123 @@
+DROP TABLE IF EXISTS "Category";
+DROP SEQUENCE IF EXISTS "Category_id_seq";
+CRIAR SEQUÊNCIA "Category_id_seq" INCREMENTAR 1 VALOR MÍNIMO 1 VALOR MÁXIMO 2147483647 CACHE 1;
+
+CRIAR TABELA "público"."Categoria" (
+    "id" inteiro DEFAULT nextval('"Category_id_seq"') NOT NULL,
+    O texto "nome" NÃO PODE SER NULO,
+    Texto "slug" NÃO NULO,
+    RESTRIÇÃO "Category_pkey" PRIMARY KEY ("id")
+)
+COM (oides = falso);
+
+CRIAR ÍNDICE ÚNICO "Category_name_key" EM public."Category" USANDO btree (nome);
+
+CRIAR ÍNDICE ÚNICO "Category_slug_key" EM public."Category" USANDO btree (slug);
+
+INSERIR EM "Categoria" ("id", "nome", "slug") VALORES
+(1, 'Municípios', 'municípios'),
+(2, 'Polícia', 'policia'),
+(3, 'Entretenimento', 'entretenimento'),
+(4, 'Esportes', 'esportes'),
+(5, 'Política', 'política'),
+(6, 'Geral', 'geral');
+
+DROP TABLE IF EXISTS "Comment";
+DROP SEQUENCE IF EXISTS "Comment_id_seq";
+CRIAR SEQUÊNCIA "Comment_id_seq" INCREMENTAR 1 VALOR MÍNIMO 1 VALOR MÁXIMO 2147483647 CACHE 1;
+
+CRIAR TABELA "público"."Comentário" (
+    "id" inteiro DEFAULT nextval('"Comment_id_seq"') NOT NULL,
+    "conteúdo" texto NÃO NULO,
+    O texto "authorName" NÃO PODE SER NULO,
+    texto "authorEmail",
+    "createdAt" timestamp(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    "postId" inteiro NÃO NULO,
+    "status" texto PADRÃO 'PENDENTE' NÃO NULO,
+    RESTRIÇÃO "Comment_pkey" PRIMARY KEY ("id")
+)
+COM (oides = falso);
+
+CRIAR ÍNDICE "Comment_postId_idx" EM public."Comment" USANDO btree ("postId");
+
+CRIAR ÍNDICE "Comment_createdAt_idx" EM public."Comment" USANDO btree ("createdAt");
+
+CRIAR ÍNDICE "Comment_status_idx" EM public."Comment" USANDO btree (status);
+
+
+DROP TABLE IF EXISTS "Post";
+DROP SEQUENCE IF EXISTS "Post_id_seq";
+CRIAR SEQUÊNCIA "Post_id_seq" INCREMENTAR 1 VALOR MÍNIMO 1 VALOR MÁXIMO 2147483647 CACHE 1;
+
+CRIAR TABELA "public"."Post" (
+    "id" inteiro DEFAULT nextval('"Post_id_seq"') NOT NULL,
+    O texto "título" NÃO PODE SER NULO,
+    Texto "slug" NÃO NULO,
+    "trecho" texto NÃO NULO,
+    "conteúdo" texto NÃO NULO,
+    O texto "imageUrl" NÃO É NULO,
+    O texto "autor" NÃO É NULO,
+    "publishedAt" timestamp(3) DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    "visualizações" inteiro PADRÃO '0' NÃO NULO,
+    "categoryId" inteiro NÃO NULO,
+    "isHeadline" booleano PADRÃO falso NÃO NULO,
+    "isSecondaryHighlight" booleano PADRÃO falso NÃO NULO,
+    "isLatest" booleano DEFAULT verdadeiro NÃO NULO,
+    "isPoliceFeature" booleano PADRÃO falso NÃO NULO,
+    "isPoliticsFeature" booleano DEFAULT falso NÃO NULO,
+    "isMunicipalitiesFeature" booleano DEFAULT falso NÃO NULO,
+    "isVideoContent" booleano DEFAULT falso NÃO NULO,
+    "isEntertainment" booleano DEFAULT falso NÃO NULO,
+    "isSports" booleano DEFAULT falso NÃO NULO,
+    "isBlog" booleano PADRÃO falso NÃO NULO,
+    RESTRIÇÃO "Post_pkey" CHAVE PRIMÁRIA ("id")
+)
+COM (oides = falso);
+
+CRIAR ÍNDICE ÚNICO "Post_slug_key" EM public."Post" USANDO btree (slug);
+
+CRIAR ÍNDICE "Post_categoryId_idx" EM public."Post" USANDO btree ("categoryId");
+
+CRIAR ÍNDICE "Post_publishedAt_idx" EM public."Post" USANDO btree ("publishedAt");
+
+INSERT INTO "Post" ("id", "title", "slug", "excerpt", "content", "imageUrl", "author", "publishedAt", "views", "categoryId", "isHeadline", "isSecondaryHighlight", "isLatest", "isPoliceFeature", "isPoliticsFeature", "isMunicipalitiesFeature", "isVideoContent", "isEntertainment", "isSports", "isBlog") VALUES
+(3, 'Prefeitura de Parnaíba inicia obras de revitalização do Centro', 'parnaiba-obras-revitalizacao-centro', 'Projeto inclui nova pavimentação, iluminação LED e paisagismo em área histórica', 'A Prefeitura de Parnaíba deu início às obras de revitalização do Centro Histórico da cidade...', 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab', 'Maria Santos', '2026-01-21 13:23:00.461', 5240, 1, '0', '1', '1', '0', '0', '1', '0', '0', '0', '0'),
+(7, 'Polícia recupera veículos roubados na operação na BR-343', 'policia-recupera-veiculos-roubados-br343', 'Cinco carros foram encontrados abandonados às margens da rodovia', 'A Polícia Rodoviária Federal recuperou cinco veículos roubados...', 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d', 'Roberto Lima', '2026-01-21 13:23:00.461', 4320, 2, '0', '0', '1', '1', '0', '0', '0', '0', '0', '0'),
+(9, 'Assembleia aprova novo projeto de lei sobre educação', 'assembleia-aprova-projeto-lei-educacao', 'Proposta prevê investimentos em escolas públicas e valorização de professores', 'A Assembleia Legislativa do Piauí aprovou por unanimidade o projeto de lei...', 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620', 'Lucas Almeida', '2026-01-21 13:23:00.461', 5670, 5, '0', '0', '1', '0', '1', '0', '0', '0', '0', '0'),
+(11, 'Prefeitos se reuniram para discutir repasse de verbas federais', 'prefeitos-reunem-repasse-verbas-federais', 'Encontro aconteceu na capital e contorno com mais de 50 gestores municipais', 'Mais de 50 prefeitos de cidades piauienses se reuniram em Teresina...', 'https://images.unsplash.com/photo-1560439514-e960a3ef5019', 'Ricardo Souza', '2026-01-21 13:23:00.461', 3450, 5, '0', '0', '1', '0', '1', '0', '0', '0', '0', '0'),
+(12, 'Picos inaugura nova unidade de saúde no bairro Junco', 'picos-inaugura-unidade-saude-junco', 'Posto de saúde vai atender mais de 15 mil moradores da região sul da cidade', 'A cidade de Picos inaugurou uma nova unidade básica de saúde...', 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b', 'Mariana Oliveira', '2026-01-21 13:23:00.461', 2890, 1, '0', '0', '1', '0', '0', '1', '0', '0', '0', '0'),
+(13, 'Floriano recebe investimentos para pavimentação de ruas', 'floriano-investimentos-pavimentacao', 'Obras beneficiárias mais de 20 bairros da cidade', 'A Prefeitura de Floriano anunciou um pacote de investimentos...', 'https://images.unsplash.com/photo-1581094271901-8022df4466f9', 'Paulo Henrique', '2026-01-21 13:23:00.461', 2340, 1, '0', '0', '1', '0', '0', '1', '0', '0', '0', '0'),
+(14, 'Ator piauiense estrela nova série da Globo', 'ator-piauiense-serie-globo', 'Nascido em Teresina, artista interpreta personagem principal em drama', 'O ator piauiense João Pedro estreia como protagonista...', 'https://images.unsplash.com/photo-1574267432644-f74f8ec61a59', 'Camila Ferreira', '2026-01-21 13:23:00.461', 8760, 3, '0', '0', '1', '0', '0', '0', '0', '1', '0', '0'),
+(15, 'Cinema do shopping exibe pré-estreia de filme nacional', 'cinema-pre-estreia-filme-nacional', 'Sessão especial acontece neste sábado com presença do diretor', 'O cinema do Teresina Shopping recebe a pré-estreia...', 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba', 'Beatriz Cunha', '2026-01-21 13:23:00.461', 4560, 3, '0', '0', '1', '0', '0', '0', '0', '1', '0', '0'),
+(16, 'Piauiense se destaca em competição nacional de atletismo', 'piauiense-destaca-atletismo-nacional', 'Atleta conquistou medalha de ouro nos 100 metros rasos', 'O atleta piauiense Pedro Henrique conquistou a medalha de ouro...', 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211', 'Diego Santos', '2026-01-21 13:23:00.461', 5430, 4, '0', '0', '1', '0', '0', '0', '0', '0', '1', '0'),
+(17, 'Campeonato de futsal reúne equipes de todo o estado', 'campeonato-futsal-equipes-estado', 'Torneio acontece no ginásio do Sesc e conta com 16 vezes', 'O Campeonato Piauiense de Futsal começou neste fim de semana...', 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f', 'Rafael Moura', '2026-01-21 13:23:00.461', 3210, 4, '0', '0', '1', '0', '0', '0', '0', '0', '1', '0'),
+(18, 'VÍDEO: Flagrante mostra perseguição policial em alta velocidade', 'video-perseguicao-policial-alta-velocidade', 'Imagens de câmeras de segurança registraram ação na zona norte de Teresina', 'Câmeras de segurança registraram uma intensa perseguição policial...', 'https://images.unsplash.com/photo-1590736969955-71cc94901144', 'Redação', '2026-01-21 13:23:00.461', 12340, 2, '0', '0', '1', '0', '0', '0', '1', '0', '0', '0'),
+(19, 'VÍDEO: Veja os melhores momentos do festival de música', 'video-melhores-momentos-festival-musica', 'Resumo com as principais apresentações do evento', 'Confira os melhores momentos do Festival de Música de Teresina...', 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae', 'Equipe Multimídia', '2026-01-21 13:23:00.461', 9870, 3, '0', '0', '1', '0', '0', '0', '1', '0', '0', '0'),
+(20, 'Previsão aponta chuvas intensas para os próximos dias', 'previsao-chuvas-intensas-proximos-dias', 'Defesa Civil emite alerta para possíveis alagamentos', 'A Defesa Civil do Piauí emitiu um alerta para chuvas intensas...', 'https://images.unsplash.com/photo-1527482797697-8795b05a13fe', 'Redação', '2026-01-21 13:23:00.461', 6540, 6, '0', '0', '1', '0', '0', '0', '0', '0', '0', '0'),
+(5, 'River vence clássico e assume liderança do Campeonato Piauiense', 'river-vence-classico-lideranca-piauiense', 'Time venceu o Flamengo-PI por 2 a 1 no estádio Albertão em partida emocionante', 'O River-PI venceu o clássico contra o Flamengo-PI por 2 a 1 no estádio Albertão...', 'https://images.unsplash.com/photo-1459865264687-595d652de67e', 'Carlos Mendes', '2026-01-21 13:23:00.461', 9121, 4, '0', '1', '1', '0', '0', '0', '0', '0', '1', '0'),
+(4, 'Festival de música reúne mais de 20 mil pessoas no Parque da Cidadania', 'festival-musica-parque-cidadania', 'Evento contorno com apresentações de artistas locais e nacionais durante todo o fim de semana', 'O Festival de Música de Teresina reuniu mais de 20 mil pessoas no Parque da Cidadania...', 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3', 'Pedro Costa', '2026-01-21 13:23:00.461', 6781, 3, '0', '1', '1', '0', '0', '0', '0', '1', '0', '0'),
+(10, 'Deputados debatem reforma administrativa no estado', 'deputados-debatem-reforma-administrativa', 'Sessão especial discute mudanças na estrutura do governo estadual', 'Os deputados estaduais realizaram uma sessão especial para debater...', 'https://images.unsplash.com/photo-1555421689-d68471e189f2', 'Juliana Martins', '2026-01-21 13:23:00.461', 4121, 5, '0', '0', '1', '0', '1', '0', '0', '0', '0', '0'),
+(6, 'Assalto a banco mobiliza polícia em cidade do interior', 'assalto-banco-cidade-interior', 'Criminosos explodiram caixas eletrônicas e fugiram levando quantia não revelada', 'Um grupo de criminosos explodiu caixas eletrônicas de uma agência bancária...', 'https://images.unsplash.com/photo-1563906267088-b029e7101114', 'Ana Paula', '2026-01-21 13:23:00.461', 7651, 2, '0', '0', '1', '1', '0', '0', '0', '0', '0', '0'),
+(8, 'Homem é preso por porte ilegal de arma em abordagem de rotina', 'homem-preso-porte-ilegal-arma', 'Suspeito estava com revólver calibre 38 sem registro', 'Durante abordagem de rotina, policiais militares prenderam um homem...', 'https://images.unsplash.com/photo-1585421514738-01798e348b17', 'Fernanda Rocha', '2026-01-21 13:23:00.461', 3891, 2, '0', '0', '1', '1', '0', '0', '0', '0', '0', '0'),
+(2, 'Operação prender 15 pessoas em esquema de tráfico de drogas em Teresina', 'operacao-prende-15-trafico-drogas-teresina', 'Ação da polícia civil apreendeu mais de 50kg de entorpecentes na zona sul da capital', 'Uma grande operação da Polícia Civil descobriu na prisão de 15 pessoas envolvidas em um esquema de tráfico de drogas na zona sul de Teresina...', 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f', 'João Silva', '2026-01-21 13:23:00.461', 8932, 2, '0', '1', '1', '1', '0', '0', '0', '0', '0', '0'),
+(21, 'Concurso público abre 500 vagas para professores', 'concurso-publico-500-vagas-professores', 'Inscrições começam na próxima semana', 'O governo estadual anunciou a abertura de concurso público...', 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b', 'Redação', '2026-01-21 13:23:00.461', 8920, 6, '0', '0', '1', '0', '0', '0', '0', '0', '0', '0'),
+(1, 'Governador anuncia pacote de R$ 500 milhões para infraestrutura no Piauí', 'governador-anuncia-pacote-infraestrutura-piaui', 'Investimento será destinado para obras de mobilidade urbana e saneamento básico em todo o estado', 'O governador do Piauí anunciou nesta segunda-feira um pacote de investimentos de R$ 500 milhões para obras de infraestrutura em todo o estado. Os recursos serão destinados principalmente para projetos de mobilidade urbana e saneamento básico nas principais cidades piauienses...', 'https://images.unsplash.com/photo-1541872703-74c5e44368f9', 'Redação Piauí 40 Graus', '2026-01-21 13:23:00.461', 15421, 5, '1', '0', '1', '0', '0', '0', '0', '0', '0', '0');
+
+DROP TABLE IF EXISTS "branding_settings";
+CRIAR TABELA "public"."branding_settings" (
+    "id" inteiro PADRÃO '1' NÃO NULO,
+    Texto "logoUrl",
+    Texto "primaryColor" DEFAULT '#ea580c' NOT NULL,
+    "accentColor" texto DEFAULT '#f59e0b' NOT NULL,
+    RESTRIÇÃO "branding_settings_pkey" CHAVE PRIMÁRIA ("id")
+)
+COM (oides = falso);
+
+INSERIR EM "branding_settings" ("id", "logoUrl", "primaryColor", "accentColor") VALORES
+(1, NULL, '#ea580c', '#f59e0b');
+
+ALTER TABLE ONLY "public"."Comment" ADD CONSTRAINT "Comment_postId_fkey" FOREIGN KEY ("postId") REFERENCES "Post"(id) ON UPDATE CASCADE ON DELETE CASCADE NOT DEFERRABLE;
+
+ALTER TABLE ONLY "public"."Post" ADD CONSTRAINT "Post_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "Category"(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT DEFERRABLE;
+
+-- 2026-01-30 19:12:53 UTC
